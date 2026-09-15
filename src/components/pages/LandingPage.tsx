@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MaterialIcon } from "@/components/MaterialIcon";
 import { InteractiveCanvas } from "@/components/InteractiveCanvas";
+import { ImageMarquee } from "@/components/ImageMarquee";
 import { images } from "@/lib/images";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -224,6 +225,21 @@ export function LandingPage() {
               </button>
             </div>
           </div>
+        </section>
+
+        {/* IMAGE MARQUEE SECTION */}
+        <section className="w-[100vw] relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] mb-24">
+          <ImageMarquee 
+            images={[
+              images.campsHero,
+              images.project1,
+              images.project2,
+              images.innovathonGallery1,
+              images.project3,
+              images.innovathonGallery2,
+              images.incubatorHero
+            ]} 
+          />
         </section>
 
         {/* CREATION FORMULA */}
