@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MaterialIcon } from "@/components/MaterialIcon";
@@ -59,6 +60,13 @@ export function IncubatorPage() {
           <p className="text-body-lg text-secondary max-w-2xl">
             {t.heroSub}
           </p>
+          <Link
+            href="/programs/incubator/register"
+            className="mt-8 inline-flex items-center justify-center rounded-lg bg-primary px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+          >
+            {language === "zh" ? "登记兴趣" : "Register Interest"}
+            <span className="ml-2" aria-hidden="true">→</span>
+          </Link>
         </section>
 
         <section className="max-w-screen-xl mx-auto px-4 md:px-gutter py-xxl">
@@ -83,7 +91,17 @@ export function IncubatorPage() {
             ))}
           </div>
         </section>
-
+        <section className="mx-auto max-w-screen-xl px-4 py-16 text-center md:px-gutter">
+          <h2 className="mb-4 text-display-md text-inverse-surface">
+            {language === "zh" ? "孩子有想做的项目吗？" : "Does your child have an idea?"}
+          </h2>
+          <p className="mx-auto mb-7 max-w-xl text-secondary">
+            {language === "zh" ? "先告诉我们孩子的想法和经历，我们会与您进一步沟通。" : "Tell us about their idea and experience, and we will follow up with you."}
+          </p>
+          <Link href="/programs/incubator/register" className="inline-flex items-center rounded-lg bg-primary px-7 py-4 text-sm font-semibold text-white hover:bg-primary-hover">
+            {language === "zh" ? "登记兴趣" : "Register Interest"} →
+          </Link>
+        </section>
       </main>
       <Footer />
     </>
