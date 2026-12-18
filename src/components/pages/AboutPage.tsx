@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Contact, wrap, heading } from "../Programs";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MaterialIcon } from "@/components/MaterialIcon";
@@ -50,19 +51,19 @@ const foundersEn = [
   {
     name: "Cece Fang",
     role: "Founder",
-    image: "/images/team/cece_fang.png",
+    image: "/images/manual/Cece.jpg",
     intro: "Founder of Boundary Unknown. With over a decade of experience in investment banking and investment, Cece deeply understands how companies grow in value from startup to IPO. She believes both investing and education are practices in long-termism, and is committed to weaving entrepreneurial thinking into youth education—igniting the dream of the 'future super individual.'",
   },
   {
     name: "Lexie Wu",
     role: "Co-founder",
-    image: "/images/team/lexie_wu.png",
+    image: "/images/manual/Lexie.jpg",
     intro: "Co-founder of Boundary Unknown. With over a decade in financial and transaction advisory, I've worked with many founders—and noticed a pattern: those who succeed aren't usually the smartest, but the most proactive—they find problems themselves, get hands-on, and try again after failing. We believe this ability can be cultivated from a young age. Boundary Unknown was built on that conviction—letting kids work hands-on in real projects, get feedback, and iterate. The best learning always happens in real practice.",
   },
   {
     name: "Jing Guo",
     role: "Co-founder",
-    image: "/images/team/jing_guo.png",
+    image: "/images/manual/Jing.jpg",
     intro: "Co-founder of Boundary Unknown. A PhD in Computer Science and former Bloomberg engineer, he brings a systematic engineering-thinking framework to the curriculum, ensuring the tools and workflows students use are aligned with real industry—from AI tool selection to prototype building, every step grounded in sound reasoning.",
   },
 ];
@@ -71,19 +72,19 @@ const foundersZh = [
   {
     name: "Cece Fang",
     role: "创始人",
-    image: "/images/team/cece_fang.png",
+    image: "/images/manual/Cece.jpg",
     intro: "Boundary Unknown 创始人。拥有十余年投行及投资行业经验，深谙企业从初创到上市的价值成长逻辑，笃信投资与教育皆是长期主义的实践，致力于将创业思维，融入少年成长教育，点燃“未来超级个体”的梦想。",
   },
   {
     name: "Lexie Wu",
     role: "联合创始人",
-    image: "/images/team/lexie_wu.png",
+    image: "/images/manual/Lexie.jpg",
     intro: "Boundary Unknown 联合创始人。十余年财务及交易咨询经验。在过去的工作中，我接触过很多创始人，我发现，成功的人往往不是最聪明的，而是最有主动性的——自己找问题、自己动手、失败了再来。我们相信，这种能力，是可以从小培养的。未知边界基于这个判断建立——让孩子在真实项目里反复动手、拿到反馈、迭代。最好的学习，永远发生在真实的实践里。",
   },
   {
     name: "Jing Guo",
     role: "联合创始人",
-    image: "/images/team/jing_guo.png",
+    image: "/images/manual/Jing.jpg",
     intro: "Boundary Unknown联合创始人。计算机博士，前 Bloomberg 工程师。他为课程引入系统性的工程思维框架，确保学员所用的工具与开发流程与真实行业接轨——从 AI 工具选型到原型构建，每一步有据可依。",
   },
 ];
@@ -110,7 +111,7 @@ const philosophyZh = [
     desc: "深度的情感共鸣，确保我们解决对人类生活真正有价值的痛点，深刻感知用户的真实处境。",
   },
   {
-    title: "脑 (认知)",
+    title: "脑 (判断)",
     desc: "在人工智能、商业和金融领域具备系统性知识与严谨的分析能力，引导我们走向技术和市场现实。",
     offset: true,
   },
@@ -130,7 +131,7 @@ const content = {
       "We firmly believe entrepreneurial thinking shouldn't wait until adulthood—it is essentially a way of facing the world: spot real problems, solve them hands-on, and ultimately step onto the stage to share your ideas with the world.",
       "As the 「connector,」 Boundary Unknown is breaking boundaries—linking children with the adult world to build a vibrant community of innovation and entrepreneurship.",
       "Here, children leave not just with a project, but with the conviction: 「I, too, can create value for this world.」",
-      <strong key="explore" className="font-bold text-on-surface">The boundary is unknown—so it's worth exploring.</strong>,
+      <strong key="explore" className="font-bold text-on-surface">The boundary is unknown—so it’s worth exploring.</strong>,
     ],
     philosophyTitle: "Our Philosophy:",
     integratedMastery: "Super Individual",
@@ -291,6 +292,11 @@ export function AboutPage() {
                   <div className="flex-1 flex items-center text-center md:text-left px-sm md:px-lg">
                     <p className="text-body-md text-secondary leading-relaxed">
                       {member.intro}
+                      <strong className="block mt-4 text-orange-800">{(language === "zh" ? {
+                        "Cece Fang":"从用户的日常困扰中判断创业机会。","Lexie Wu":"ACCA、CICPA · 一起算成本、定价格、打磨商业计划。","Jing Guo":"把想法拆成开发任务，指导测试和调试。",
+                      } : {
+                        "Cece Fang":"Spot opportunities in everyday problems.","Lexie Wu":"ACCA, CICPA · Costing, pricing and business planning.","Jing Guo":"Turn ideas into engineering tasks, then test and debug.",
+                      })[member.name as "Cece Fang" | "Lexie Wu" | "Jing Guo"]}</strong>
                     </p>
                   </div>
                 </div>
@@ -298,6 +304,19 @@ export function AboutPage() {
             </div>
           </div>
         </section>
+        <section className={wrap + " grid md:grid-cols-2 gap-10 leading-8"}>
+          <div>
+            <h2 className={heading}>{language === "zh" ? "青年伙伴 Linkers" : "Meet the Linkers"}</h2>
+            <p>{language === "zh" ? "来自上海交通大学、上海财经大学、华东政法大学、上海纽约大学等高校的青年伙伴陪小组推进项目。意见不同时，Linker 帮大家听懂彼此、找到资源，把决定留给团队。" : "Students from Shanghai Jiao Tong University, Shanghai University of Finance and Economics, East China University of Political Science and Law and NYU Shanghai help teams work through disagreements and find resources. The team makes the final call."}</p>
+            <blockquote className="mt-5 border-l-2 border-orange-500 pl-5">{language === "zh" ? "“在大学里待久了，我也被他们提醒：对世界保持好奇，是很珍贵的能力。” —— 往期 Linker" : "“They reminded me how precious it is to stay curious about the world.” — A former Linker"}</blockquote>
+          </div>
+          <div>
+            <h2 className={heading}>{language === "zh" ? "嘉宾导师与路演评委" : "Guest mentors and judges"}</h2>
+            <p>{language === "zh" ? "往期嘉宾与评委包括来自摩根士丹利、J.P. Morgan、中金公司、普华永道和商汤的专业人士，以及创业者与高校研究者。他们从需求、技术和成本出发，追问团队为什么这样设计。" : "Past guests and judges include founders, researchers and professionals from Morgan Stanley, J.P. Morgan, CICC, PwC and SenseTime. They ask students to explain design decisions in terms of user needs, feasibility and cost."}</p>
+            <blockquote className="mt-5 border-l-2 border-orange-500 pl-5">{language === "zh" ? "“那份清晰的逻辑、大胆的想象和落地的行动力，超乎大人们的想象。” —— 往期路演评委" : "“Their clear thinking, imagination and follow-through went beyond what we adults expected.” — A past judge"}</blockquote>
+          </div>
+        </section>
+        <Contact codes={false} />
       </main>
 
       <Footer />

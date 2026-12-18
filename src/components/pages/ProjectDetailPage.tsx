@@ -6,19 +6,20 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MaterialIcon } from "@/components/MaterialIcon";
 import { useLanguage } from "@/lib/LanguageContext";
-import projectsData from "../../../projects_data.json";
+import { projectsFor, incubationUpdates } from "@/lib/projects";
+import Image from "next/image";
 
 export function ProjectDetailPage({ id }: { id: string }) {
   const { language } = useLanguage();
-  const project = projectsData.find(p => p.id === id);
+  const project = projectsFor(language).find(p => p.id === id);
 
   if (!project) {
     notFound();
   }
 
   const t = {
-    en: { back: "Back to Projects", team: "Team", term: "Term" },
-    zh: { back: "返回学员项目", team: "团队", term: "期数" }
+    en: { back: "Back to Projects", team: "Team", term: "Program" },
+    zh: { back: "返回学员项目", team: "团队", term: "项目来源" }
   }[language];
 
   return (
@@ -57,13 +58,23 @@ export function ProjectDetailPage({ id }: { id: string }) {
           <img src={project.img} alt={project.title} className="w-full h-auto object-contain" />
         </figure>
 
+        {id === "nova-grin" && <figure className="mb-10">
+          <div className="flex items-center gap-2">
+            {[0,1,2,3].map(i => <Image key={i} src={"/images/manual/6-"+i+".png"} width={320} height={620} alt={["Progress","Care plan","Calendar","Case"][i]} className={i===3 ? "w-[36%] h-auto" : "w-[19%] h-auto"}/>)}
+          </div>
+          <figcaption className="mt-4 text-sm text-stone-600">{language === "zh" ? "App 原型 · 佩戴进度、护理计划、日历与牙套盒设计图" : "App prototype · Progress, care plan, calendar and case design"}</figcaption>
+        </figure>}
+        {incubationUpdates[id] && <div className="mb-8 bg-orange-50 p-5 leading-7">
+          <Link href="/programs/incubator" className="block font-bold text-orange-700">{language === "zh" ? "后续孵化进展" : "Youth Incubator"} ↗</Link>
+          {incubationUpdates[id][language]}
+        </div>}
         <article className="prose prose-lg max-w-none prose-p:text-[#33333A] prose-p:leading-relaxed">
           <p className="text-xl text-[#2C2C31] font-medium mb-10 leading-[1.8]" dangerouslySetInnerHTML={{ __html: project.lede }}></p>
           
           <div className="flex flex-col gap-8">
             {project.rows.map((row, i) => (
               <div key={i} className="flex flex-col sm:flex-row gap-4 sm:gap-8 items-start">
-                <div className={`flex-none text-xs font-extrabold tracking-widest text-white rounded-lg text-center py-1.5 px-4 w-max ${row.hi ? 'bg-[#FF5A15]' : 'bg-[#0B0B0C]'}`}>
+                <div className={`flex-none text-xs font-extrabold tracking-widest text-white rounded-lg text-center py-1.5 px-4 w-fit ${row.hi ? 'bg-[#FF5A15]' : 'bg-[#0B0B0C]'}`}>
                   {row.k}
                 </div>
                 <p className="m-0 text-[16px] text-[#33333A] leading-[1.8]" dangerouslySetInnerHTML={{ __html: row.v as string }}></p>
@@ -71,9 +82,9 @@ export function ProjectDetailPage({ id }: { id: string }) {
             ))}
           </div>
 
-          <div className="mt-12 p-6 bg-[#F6F5F3] border-l-4 border-[#FF5A15] rounded-r-xl text-lg font-bold text-[#2C2C31]">
+          {project.slogan && <div className="mt-12 p-6 bg-[#F6F5F3] border-l-4 border-[#FF5A15] rounded-r-xl text-lg font-bold text-[#2C2C31]">
             {project.slogan}
-          </div>
+          </div>}
         </article>
       </main>
       <Footer />

@@ -1,5 +1,6 @@
 "use client";
 
+import { Wordmark } from "./Wordmark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -32,7 +33,7 @@ export function Header({ variant = "default" }: { variant?: "default" | "white" 
     variant === "white"
       ? "bg-white border-stone-200"
       : variant === "dark"
-      ? "bg-black/30 backdrop-blur-md border-zinc-800"
+      ? "bg-black border-zinc-800"
       : "bg-background border-border";
 
   const checkActive = (item: typeof navItems[number]) => {
@@ -50,16 +51,12 @@ export function Header({ variant = "default" }: { variant?: "default" | "white" 
 
   return (
     <header className={`w-full border-b sticky top-0 z-50 ${bg}`}>
-      <nav className="flex justify-between items-center px-4 md:px-8 py-5 w-full max-w-screen-2xl mx-auto tracking-tight antialiased text-sm uppercase">
+      <nav className="flex justify-between items-center px-4 md:px-8 py-2 w-full max-w-screen-2xl mx-auto tracking-tight antialiased text-sm uppercase">
         <Link href="/" className="flex items-center">
-          <img
-            src={pathname === "/" ? "/images/white_logo.png" : "/images/black_logo.png"}
-            alt="BoundaryUnknown"
-            className="h-5 md:h-6 w-auto object-contain"
-          />
+          <Wordmark />
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           {navItems.map((item) => {
             if ("children" in item) {
               const isActive = checkActive(item);
@@ -79,9 +76,9 @@ export function Header({ variant = "default" }: { variant?: "default" | "white" 
                       className="text-xs transition-transform duration-200 group-hover:rotate-180"
                     />
                   </button>
-                  <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto">
+                  <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto">
                     <div
-                      className={`w-48 rounded-xl border shadow-xl py-2 ${
+                      className={`w-56 rounded-xl border shadow-xl py-2 ${
                         variant === "dark"
                           ? "bg-zinc-950/90 border-zinc-800 text-zinc-400 backdrop-blur-md"
                           : variant === "white"
@@ -163,9 +160,10 @@ export function Header({ variant = "default" }: { variant?: "default" | "white" 
           </button>
           <button
             type="button"
-            className={`md:hidden ${variant === "dark" ? "text-white" : "text-stone-900"}`}
+            className={`lg:hidden ${variant === "dark" ? "text-white" : "text-stone-900"}`}
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Menu"
+            aria-expanded={mobileOpen}
+            aria-label={language === "zh" ? "菜单" : "Menu"}
           >
             <MaterialIcon name={mobileOpen ? "close" : "menu"} />
           </button>
@@ -173,7 +171,7 @@ export function Header({ variant = "default" }: { variant?: "default" | "white" 
       </nav>
 
       {mobileOpen && (
-        <div className={`md:hidden border-t ${bg} px-4 py-4 flex flex-col gap-4`}>
+        <div className={`lg:hidden max-h-[80dvh] overflow-y-auto border-t ${bg} px-4 py-4 flex flex-col gap-4`}>
           {navItems.map((item) => {
             if ("children" in item) {
               const isActive = checkActive(item);

@@ -35,7 +35,7 @@ export default function LandingPage() {
   }, []);
 
   return (
-    <main className="relative w-full h-screen bg-[#1d1c17] overflow-hidden flex items-center justify-center font-['Work_Sans']">
+    <main className="relative w-full h-screen bg-white overflow-hidden flex items-center justify-center font-['Work_Sans']">
       <style dangerouslySetInnerHTML={{ __html: `
         @keyframes shimmer {
           0% { background-position: 200% center; }
@@ -54,9 +54,9 @@ export default function LandingPage() {
           background: linear-gradient(
             90deg,
             rgba(255, 117, 31, 0.4) 0%,
-            rgba(255, 255, 255, 1) 25%,
+            rgba(255, 117, 31, 1) 25%,
             rgba(255, 117, 31, 1) 50%,
-            rgba(255, 255, 255, 1) 75%,
+            rgba(255, 117, 31, 1) 75%,
             rgba(255, 117, 31, 0.4) 100%
           );
           background-size: 200% auto;
@@ -125,10 +125,10 @@ export default function LandingPage() {
           phase === "text" ? "text-reveal" : "text-hidden"
         }`}
       >
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-[#fef9f0] uppercase">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-stone-950 uppercase">
           Boundary<span className="text-[#FF751F]">Unknown</span>
         </h1>
-        <p className="mt-6 text-[#c2c9b3] tracking-[0.3em] text-xs md:text-sm uppercase max-w-md text-center leading-loose">
+        <p className="mt-6 text-stone-700 tracking-[0.3em] text-xs md:text-sm uppercase max-w-md text-center leading-loose">
           {t("footer.desc").split("\n").join(" ")}
         </p>
         

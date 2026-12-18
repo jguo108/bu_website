@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Contact } from "../Programs";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MaterialIcon } from "@/components/MaterialIcon";
-import { images } from "@/lib/images";
+
 import { useLanguage } from "@/lib/LanguageContext";
 
 function GridCell({
@@ -17,7 +18,7 @@ function GridCell({
 }) {
   return (
     <div
-      className={`p-md bg-surface-container rounded-xl border border-outline-variant hover-protocol transition-all duration-300 cursor-pointer ${className}`}
+      className={`p-md bg-white rounded-xl border border-outline-variant hover-protocol transition-all duration-300 cursor-pointer ${className}`}
     >
       {children}
     </div>
@@ -27,7 +28,7 @@ function GridCell({
 const content = {
   en: {
     backToCamp: "← Back to camp overview",
-    title: "Innovathon: Weekly Protocol",
+    title: "Innovathon Sample Schedule",
     sub: "A rigorous 6-day intellectual intensive focused on the intersection of artificial intelligence, entrepreneurial logic, and rapid technical prototyping.",
     coreCurriculum: "Core Curriculum",
     teamIntegration: "Team Integration",
@@ -39,7 +40,7 @@ const content = {
     
     // Cell labels & desc
     arrivalPrep: "Arrival & Prep",
-    aiFunGoodLearning: "AI for Fun, Good & Learning",
+    aiExploration: "AI tools and idea exploration",
     introFrameworks: "Introductory Frameworks",
     entThinking: "Entrepreneurial Thinking",
     marketUserArchetypes: "Market & User Archetypes",
@@ -77,13 +78,13 @@ const content = {
     intensive: "INTENSIVE",
     protocolTitle: "PROTOCOL 01: FOUNDATIONS",
     ctaHeader: "Master the Human-AI Collaboration Loop",
-    ctaBody: "Join a cohort of world-class creators for a week of radical intellectual growth.",
+    ctaBody: "Explore a past six-day program.",
     viewSyllabus: "VIEW DETAILED SYLLABUS",
-    learnMore: "LEARN MORE",
+    learnMore: "Summer 2026 recap",
   },
   zh: {
     backToCamp: "← 返回项目概览",
-    title: "Innovathon：日程与大纲",
+    title: "Innovathon 往期日程与大纲",
     sub: "为期 6 天的紧凑思维训练，聚焦于人工智能、商业创业逻辑与技术产品快速开发的交融点。",
     coreCurriculum: "核心学术板块",
     teamIntegration: "团队开发整合",
@@ -95,7 +96,7 @@ const content = {
     
     // Cell labels & desc
     arrivalPrep: "学员报到与准备",
-    aiFunGoodLearning: "AI 娱乐、善意与学习",
+    aiExploration: "AI 工具体验与选题",
     introFrameworks: "基础入门框架",
     entThinking: "创始人创业思维",
     marketUserArchetypes: "市场定位与目标用户画像",
@@ -133,9 +134,9 @@ const content = {
     intensive: "强化集训",
     protocolTitle: "大纲 01：人机协作基石",
     ctaHeader: "掌控人机协作的超级闭环",
-    ctaBody: "加入全球顶尖年轻创造者的行列，开启一周的思维风暴与认知跃迁。",
+    ctaBody: "查看往期六天营地安排。",
     viewSyllabus: "查看详细大纲",
-    learnMore: "了解更多",
+    learnMore: "2026 暑期回顾",
   }
 };
 
@@ -154,7 +155,7 @@ export function WeeklyProtocolPage() {
           >
             {t.backToCamp}
           </Link>
-          <h1 className="text-display-lg uppercase tracking-tight mb-sm">
+          <h1 className="text-[clamp(26px,7vw,48px)] leading-tight font-bold wrap-anywhere uppercase tracking-tight mb-sm">
             {t.title}
           </h1>
           <p className="text-body-lg text-on-surface-variant max-w-2xl">
@@ -189,7 +190,7 @@ export function WeeklyProtocolPage() {
               </div>
             ))}
 
-            <div className="flex items-center p-md bg-surface-container-low text-label-md uppercase rotate-180 [writing-mode:vertical-lr] text-center border-r border-outline-variant">
+            <div className="flex items-center p-md bg-white text-label-md uppercase rotate-180 [writing-mode:vertical-lr] text-center border-r border-outline-variant">
               {t.morning}
             </div>
             <GridCell className="opacity-50 italic flex items-center justify-center">
@@ -197,7 +198,7 @@ export function WeeklyProtocolPage() {
             </GridCell>
             <GridCell>
               <span className="text-code text-primary uppercase block mb-xs font-mono text-sm">09:00 - 12:00</span>
-              <h4 className="text-headline-lg leading-tight mb-sm">{t.aiFunGoodLearning}</h4>
+              <h4 className="text-headline-lg leading-tight mb-sm">{t.aiExploration}</h4>
               <p className="text-label-md uppercase tracking-tight text-on-surface-variant">{t.introFrameworks}</p>
             </GridCell>
             <GridCell>
@@ -221,7 +222,7 @@ export function WeeklyProtocolPage() {
               <p className="text-label-md uppercase tracking-tight opacity-80">{t.finalPrep}</p>
             </div>
 
-            <div className="flex items-center p-md bg-surface-container-low text-label-md uppercase rotate-180 [writing-mode:vertical-lr] text-center border-r border-outline-variant">
+            <div className="flex items-center p-md bg-white text-label-md uppercase rotate-180 [writing-mode:vertical-lr] text-center border-r border-outline-variant">
               {t.afternoon}
             </div>
             <GridCell className="bg-surface-container-highest">
@@ -255,7 +256,7 @@ export function WeeklyProtocolPage() {
               <p className="text-label-md uppercase tracking-tight opacity-80">{t.finalReveal}</p>
             </div>
 
-            <div className="flex items-center p-md bg-surface-container-low text-label-md uppercase rotate-180 [writing-mode:vertical-lr] text-center border-r border-outline-variant">
+            <div className="flex items-center p-md bg-white text-label-md uppercase rotate-180 [writing-mode:vertical-lr] text-center border-r border-outline-variant">
               {t.evening}
             </div>
             <GridCell className="bg-surface-container-highest">
@@ -289,11 +290,11 @@ export function WeeklyProtocolPage() {
           </div>
         </div>
 
-        <div className="mt-xxl grid md:grid-cols-2 gap-lg border border-outline-variant bg-surface-container-low rounded-xl overflow-hidden group">
+        <div className="mt-xxl grid md:grid-cols-2 gap-lg border border-outline-variant bg-white rounded-xl overflow-hidden group">
           <div className="relative aspect-video md:aspect-auto min-h-[240px] overflow-hidden">
             <Image
               alt="Innovathon cohort"
-              src={images.weeklyProtocolCta}
+              src="/images/manual/2-3.jpg"
               fill
               className="object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -302,7 +303,7 @@ export function WeeklyProtocolPage() {
               {t.intensive}
             </div>
           </div>
-          <div className="p-xl flex flex-col justify-center">
+          <div className="min-w-0 p-5 md:p-xl flex flex-col justify-center">
             <span className="text-code text-primary uppercase mb-sm tracking-widest font-mono">
               {t.protocolTitle}
             </span>
@@ -330,6 +331,7 @@ export function WeeklyProtocolPage() {
           </div>
         </div>
       </main>
+      <Contact />
       <Footer />
     </>
   );

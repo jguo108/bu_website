@@ -1,7 +1,11 @@
 "use client";
 
+import { activities } from "@/lib/activities";
+
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { Stories, Contact, wrap } from "../Programs";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MaterialIcon } from "@/components/MaterialIcon";
@@ -15,7 +19,7 @@ const objectivesEn = [
   },
   {
     icon: "smart_toy",
-    title: "AI Leadership",
+    title: "AI Fluency",
     body: "It's not about being replaced by AI, but getting things done with it. From knowing how to use it to knowing how to direct it, kids—like founders leading a team—make AI reliably produce the results they want.",
   },
   {
@@ -25,8 +29,8 @@ const objectivesEn = [
   },
   {
     icon: "bolt",
-    title: "Self-Driven Motivation",
-    body: "When a project truly belongs to them, kids don't need to be pushed. Facing real users and real feedback, each takes responsibility for their own work and runs forward on their own.",
+    title: "Resilience",
+    body: "When the first version fails, students watch a peer try it, find a sticking point and build another version.",
   },
 ];
 
@@ -38,7 +42,7 @@ const objectivesZh = [
   },
   {
     icon: "smart_toy",
-    title: "AI 领导力 · AI Leadership",
+    title: "技术驾驭力 · AI Fluency",
     body: "不是被AI取代，而是用AI创造。从会用，到会指挥，孩子像创始人带团队一样，让 AI 稳定产出自己想要的结果。",
   },
   {
@@ -48,57 +52,34 @@ const objectivesZh = [
   },
   {
     icon: "bolt",
-    title: "自驱型动力 · Self-Driven Motivation",
-    body: "当项目真正属于自己，孩子就不必被推着走。面对真实的用户和反馈，他为自己的作品负责，自己往前跑。",
+    title: "抗挫行动力 · Resilience",
+    body: "邀请同伴试用，找到一个卡住的地方。即使第一版不成功，团队也能根据反馈再做一版。",
   },
 ];
 
-const tracksEn = [
-  {
-    icon: "diversity_1",
-    title: "AI for Good",
-    description:
-      "Designing intelligent systems that solve urgent global challenges—from climate modeling to accessible healthcare distribution.",
-  },
-  {
-    icon: "potted_plant",
-    title: "AI for Fun",
-    description:
-      "Unlocking creative potential through generative art, procedural storytelling, and new forms of interactive digital play.",
-  },
-  {
-    icon: "school",
-    title: "AI for Learning",
-    description:
-      "Redefining pedagogy with personalized AI tutors, immersive history simulations, and cognitive augmentation tools.",
-  },
-];
-
-const tracksZh = [
-  {
-    icon: "diversity_1",
-    title: "AI for Good (技术向善)",
-    description:
-      "设计智能系统以解决紧迫的全球性挑战——从气候建模到无障碍医疗资源的普惠分配。",
-  },
-  {
-    icon: "potted_plant",
-    title: "AI for Fun (创意无界)",
-    description:
-      "通过生成式艺术、程序化叙事以及全新的数字互动娱乐形式，释放并激发无尽的创意潜能。",
-  },
-  {
-    icon: "school",
-    title: "AI for Learning (认知革命)",
-    description:
-      "用个性化 AI 导师、沉浸式历史模拟以及认知增强工具，重新定义未来的教学与学习范式。",
-  },
-];
+const days = {
+  zh: [
+    ["破冰组队","找到彼此的长处","从一场破冰挑战开始。有人喜欢画图，有人擅长提问，有人急着试一试代码。大家按兴趣组队，约好遇到分歧怎么讨论、每天怎么交接进度。","写下团队分工和协作约定"],
+    ["探索选题","选一个大家都在意的问题","试用 AI 工具，听创业者讲行业难题，也可以从自己的生活里找麻烦。队员轮流说服伙伴，再一起选出最想解决的那一个。","说清楚谁在什么场景下遇到了什么困难"],
+    ["调研分析","带着问题去见用户","分头访谈，记录用户的原话。回到小组，把大家正在用的办法、竞品功能和价格放在一起比较。使用的人和付钱的人，可能是两拨人。","用访谈证据确定最值得做的功能"],
+    ["搭建原型","让第一版跑起来","一起画操作流程，再分工设计界面、用 AI 写代码、逐步联调。把原型交给队友试用，先忍住不解释，看看对方在哪一步停下来。","做出能从头到尾试用的第一版"],
+    ["打磨路演","把产品讲给别人听","根据试用记录改产品，算成本、定价格，把真实的用户故事写进商业方案。队友轮流扮演评委，追问为什么有人愿意买，再一起排练演示。","准备商业方案、现场演示和答辩分工"],
+    ["公开答辩","一起站上路演台","向投资人或商业评委演示产品，引用访谈原话，解释团队做过的关键取舍。路演后一起整理反馈，每个人写下自己的贡献和下次想改的地方。","带走团队原型、商业方案、评委反馈和个人复盘"],
+  ],
+  en: [
+    ["Team up","Discover each other’s strengths","Start with an icebreaker. Find teammates who enjoy sketching, asking questions or coding. Decide how to resolve disagreements and share progress each day.","Team roles and working agreements"],
+    ["Choose a problem","Find a shared interest","Try AI tools, hear an industry challenge from a founder or bring an everyday frustration. Pitch ideas to one another and choose one together.","A specific user, situation and problem"],
+    ["Research","Meet potential users","Interview people in pairs and capture their words. Compare alternatives, features and prices. Who uses the product, and who would pay?","Evidence for one core feature"],
+    ["Prototype","Make the first version work","Sketch a workflow, split interface and coding tasks, then bring the pieces together with AI. Watch a teammate try it without instructions.","A working prototype"],
+    ["Rehearse","Tell the story","Revise the prototype, estimate costs and set a price. Turn interview notes into a business proposal and take turns playing the judges.","Business proposal, live demo and Q&A roles"],
+    ["Pitch","Take the stage together","Show the product to investors or business judges. Quote users and explain key trade-offs. Compare feedback and reflect on your own contribution.","Team prototype, proposal, judges’ feedback and personal reflection"],
+  ],
+};
 
 const faqsEn = [
   {
     q: "What are the age requirements for participants?",
-    a: "The Innovathon is open to students aged 9–18. We maintain a diverse cohort to encourage peer-to-peer mentoring and multi-generational perspectives on design.",
+    a: "We generally recommend grades 4–5 and up. Ask us about the age range for your session.",
   },
   {
     q: "Do I need prior coding experience?",
@@ -113,7 +94,7 @@ const faqsEn = [
 const faqsZh = [
   {
     q: "参与学员有年龄限制吗？",
-    a: "Innovathon少年创客松面向 9-18 岁的学生开放。我们保持多元化的年龄分布，以鼓励同伴学习以及多视角的设计协作。",
+    a: "一般建议小学四、五年级及以上。具体营期的年龄范围请咨询小助手。",
   },
   {
     q: "我需要有编程基础吗？",
@@ -127,14 +108,6 @@ const faqsZh = [
 
 const content = {
   en: {
-    heroTitle: (
-      <>
-        Innovathon:
-        <br />
-        <span className="text-primary font-black">Youth Creator Hackathon</span>
-      </>
-    ),
-    heroSub: "Innovathon = Innovation + Hackathon—a hackathon-style summer camp built around imagination and creation. In six intense days, kids form teams, think like founders, start from real-life pain points, build a product MVP through vibe coding, and pitch live to professional judges on Demo Day.",
     viewDetails: "View Details",
     foundersTitle: "Developing Future Founders",
     foundersDesc: "Our curriculum is designed to build the habits of system architects and tech founders. Through hands-on challenges, we cultivate skills that last a lifetime.",
@@ -142,19 +115,10 @@ const content = {
     quote: "The best way to predict the future is to build it. We give kids the tools and agency to become architects, not just consumers, of technology.",
     coreObjectives: "Core Learning Objectives",
     objectiveLabel: "Objective 0",
-    coreCurriculum: "Core Curriculum",
-    viewTimetable: "View Timetable",
+    viewTimetable: "View a past schedule",
     faqTitle: "Frequently Asked Questions",
   },
   zh: {
-    heroTitle: (
-      <>
-        Innovathon:
-        <br />
-        <span className="text-primary font-black">少年创客松</span>
-      </>
-    ),
-    heroSub: "Innovathon=Innovation + Hackathon。以想象、创新为主题的黑客松式夏令营。在节奏紧凑的 6 天内，孩子们组建团队、像创始人一样思考、从真实生活中的痛点出发，通过vibe coding构建产品 MVP，并在 Demo Day 向专业评审进行现场路演。",
     viewDetails: "查看详情",
     foundersTitle: "培养未来的创始人",
     foundersDesc: "我们的课程旨在培养系统架构师和技术创始人的习惯。通过亲自动手的挑战，我们培养伴随一生的能力。",
@@ -162,8 +126,7 @@ const content = {
     quote: "预测未来的最好方法是亲手去创造它。我们赋予孩子们工具和自主权，让他们成为技术的架构师，而不仅仅是消费者。",
     coreObjectives: "核心学习目标",
     objectiveLabel: "核心目标 0",
-    coreCurriculum: "核心学习板块",
-    viewTimetable: "查看日程课表",
+    viewTimetable: "查看往期课表样例",
     faqTitle: "常见问题",
   }
 };
@@ -172,22 +135,45 @@ export function CampsPage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const { language } = useLanguage();
   const objectives = language === "zh" ? objectivesZh : objectivesEn;
-  const tracks = language === "zh" ? tracksZh : tracksEn;
+  const zh = language === "zh";
   const faqs = language === "zh" ? faqsZh : faqsEn;
   const t = content[language];
 
   return (
     <>
       <Header variant="white" />
-      <main className="mt-24">
+      <main className="mt-4">
         <section className="max-w-screen-xl mx-auto px-4 md:px-gutter py-xxl flex flex-col items-center text-center">
           <h1 className="text-[40px] md:text-[64px] font-semibold leading-tight text-inverse-surface max-w-4xl mb-md">
-            {t.heroTitle}
+            {activities.camps[language].name}
           </h1>
           <p className="text-body-lg text-secondary max-w-2xl">
-            {t.heroSub}
+            {activities.camps[language].definition}
           </p>
         </section>
+        <section className="bg-white text-stone-950">
+          <div className={wrap}>
+            <h2 className="text-3xl md:text-5xl font-bold mb-10">{zh ? "和队友一起创业的六天" : "Six days with your team"}</h2>
+            <nav className="grid grid-cols-3 md:grid-cols-6 gap-3 mb-8">
+              {days[language].map(([name],i) => <a href={`#day-${i+1}`} key={name} className="border-t border-stone-300 hover:border-orange-400 pt-3">
+                <span className="block font-mono text-orange-700 text-sm">DAY 0{i+1}</span>{name}
+              </a>)}
+            </nav>
+            {days[language].map(([name,title,body,result],i) =>
+              <article key={name} id={`day-${i+1}`} className="scroll-mt-16 grid md:grid-cols-2 items-center gap-7 md:gap-14 py-10 border-t border-stone-200">
+                <Image width={720} height={480} src={`/images/camp/${i+1}.webp`} alt={name}
+                  className={`w-full rounded-2xl aspect-[3/2] object-cover ${i%2 ? "md:order-last" : ""}`} />
+                <div>
+                  <p className="text-orange-700 font-mono tracking-wider">DAY 0{i+1} / {name}</p>
+                  <h3 className="text-2xl lg:text-3xl font-bold my-5">{title}</h3>
+                  <p className="leading-8 text-stone-700">{body}</p>
+                  <p className="mt-6 border-l-2 border-orange-500 pl-4 leading-7">{result}</p>
+                </div>
+              </article>)}
+            <Link className="inline-block mt-5 text-orange-700 underline underline-offset-8" href="/programs/camps/timetable">{t.viewTimetable} ↗</Link>
+          </div>
+        </section>
+        <Stories camp />
 
         <section className="max-w-screen-xl mx-auto px-4 md:px-gutter py-xxl border-t border-outline-variant/30">
           <div className="mb-xl flex flex-col items-center text-center">
@@ -220,8 +206,8 @@ export function CampsPage() {
               ))}
             </div>
 
-            <div className="lg:col-span-7 bg-stone-950 text-stone-50 p-xl rounded-[32px] relative overflow-hidden flex flex-col justify-center min-h-[400px] border border-stone-800 shadow-xl">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-primary/15 rounded-full blur-[80px] pointer-events-none animate-pulse-glow" />
+            <div className="lg:col-span-7 bg-white text-stone-950 p-xl rounded-[32px] relative overflow-hidden flex flex-col justify-center min-h-[400px] border border-stone-200">
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full pointer-events-none animate-pulse-glow" />
               
               <div key={activeIndex} className="animate-fade-in-up flex flex-col items-center text-center gap-md relative z-10 px-md">
                 <div className="w-20 h-20 bg-primary/20 border border-primary/40 rounded-full flex items-center justify-center mb-sm shadow-[0_0_40px_rgba(208,106,76,0.25)]">
@@ -230,45 +216,14 @@ export function CampsPage() {
                 <span className="text-label-md text-primary font-mono tracking-widest">
                   {t.objectiveLabel}{activeIndex + 1}
                 </span>
-                <h3 className="text-display-md text-white font-bold leading-tight max-w-lg">
+                <h3 className="text-display-md text-stone-950 font-bold leading-tight max-w-lg">
                   {objectives[activeIndex].title}
                 </h3>
-                <p className="text-body-lg text-stone-300 leading-relaxed max-w-xl mt-sm">
+                <p className="text-body-lg text-stone-700 leading-relaxed max-w-xl mt-sm">
                   {objectives[activeIndex].body}
                 </p>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="max-w-screen-xl mx-auto px-4 md:px-gutter py-xxl border-t border-outline-variant/30">
-          <div className="mb-xl flex flex-col items-center text-center">
-            <h2 className="text-display-md text-inverse-surface">
-              {t.coreCurriculum}
-            </h2>
-            <div className="h-1 w-24 bg-primary mt-sm" />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
-            {tracks.map((track) => (
-              <div
-                key={track.title}
-                className="bg-stone-950 text-stone-50 p-xl rounded-[32px] flex flex-col items-center text-center"
-              >
-                <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-md">
-                  <MaterialIcon name={track.icon} className="text-white text-3xl" />
-                </div>
-                <h3 className="text-headline-lg mb-sm">{track.title}</h3>
-                <p className="text-body-sm text-stone-400">{track.description}</p>
-              </div>
-            ))}
-          </div>
-          <div className="flex justify-center mt-xl">
-            <Link
-              href="/programs/camps/timetable"
-              className="inline-flex items-center gap-xs bg-stone-900 text-white hover:bg-stone-800 px-8 py-3 rounded-full text-md font-bold tracking-tight transition-all active:scale-95 shadow-md hover:shadow-lg"
-            >
-              {t.viewTimetable} <MaterialIcon name="arrow_forward" className="text-lg" />
-            </Link>
           </div>
         </section>
 
@@ -297,6 +252,7 @@ export function CampsPage() {
           </div>
         </section>
 
+        <Contact />
       </main>
       <Footer />
     </>

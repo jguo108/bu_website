@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState } from "react";
 import { translations } from "./translations";
 
 export type Language = "en" | "zh";
@@ -8,7 +8,7 @@ export type Language = "en" | "zh";
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: (key: string) => any;
+  t: (key: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -24,22 +24,23 @@ export function LanguageProvider({
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
+    document.documentElement.lang = lang;
     document.cookie = `language=${lang}; path=/; max-age=31536000; SameSite=Lax`;
   };
 
   // Helper function to resolve dot-notation keys (e.g. t('nav.home'))
   const t = (keyPath: string) => {
     const keys = keyPath.split(".");
-    let current: any = translations[language];
+    let current: unknown = translations[language];
 
     for (const key of keys) {
-      if (current === undefined || current === null) {
+      if (typeof current !== "object" || current === null) {
         return keyPath;
       }
-      current = current[key];
+      current = (current as Record<string,unknown>)[key];
     }
 
-    return current !== undefined ? current : keyPath;
+    return typeof current === "string" ? current : keyPath;
   };
 
   return (
