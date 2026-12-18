@@ -16,7 +16,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const cookieStore = await cookies();
-  const initialLang = cookieStore.get("language")?.value === "zh" ? "zh" : "en";
+  const initialLang = cookieStore.get("language")?.value === "en" ? "en" : "zh";
 
   return (
     <html lang={initialLang} className="light">
