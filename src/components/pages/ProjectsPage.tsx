@@ -2,46 +2,23 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MaterialIcon } from "@/components/MaterialIcon";
 import { useLanguage } from "@/lib/LanguageContext";
-import projectsData from "../../../projects_data.json";
-
-const filtersEn = [
-  { label: "Term", key: "term", options: [{ v: "all", l: "All" }, { v: "2026s1", l: "2026 Summer" }, { v: "2026w", l: "2026 Winter" }] },
-  { label: "Category", key: "cat", options: [{ v: "all", l: "All" }, { v: "tool", l: "Tools · 8" }, { v: "game", l: "Games · 4" }, { v: "biz", l: "Business · 2" }] }
-];
-
-const filtersZh = [
-  { label: "期数", key: "term", options: [{ v: "all", l: "全部" }, { v: "2026s1", l: "2026 夏季创客松" }, { v: "2026w", l: "2026 冬季创客松" }] },
-  { label: "类型", key: "cat", options: [{ v: "all", l: "全部" }, { v: "tool", l: "工具类 App · 8" }, { v: "game", l: "游戏类 · 4" }, { v: "biz", l: "商业模式 · 2" }] }
-];
+import { projectsFor, incubationUpdates } from "@/lib/projects";
 
 const content = {
   en: {
     heroEyebrow: "BOUNDARY UNKNOWN",
     heroTitle: "Student Projects",
     heroEntitle: "Explore our projects",
-    heroLead: (
-      <>
-        They aren't just sketching on paper—they're <b>drawing drafts, running market research, refining ideas</b>, and using AI to turn them into real, playable products. What's more impressive is that every project has figured out three things: <b>What am I making, who am I selling to, and why me.</b>
-      </>
-    ),
-    stats: [
-      { n: "14", t: "Student Projects" },
-      { n: "2", t: "Hackathons · Ongoing" },
-      { n: "50+", t: "Young Creators" },
-      { n: "2–5", t: "Days to Prototype" }
-    ],
-    totalProjects: "Total {n} projects",
     indexTitle: "Quick Glance",
     emptyMsg: "No projects found for the selected filters.",
     closingTitle: "Your Turn",
     closingP1: "These projects don't have flashy tech packaging, but they all start from a very specific, real problem—a cold war with parents, a video of walking alone at night, or just 'why aren't the fun games made for us'.",
     closingP2: "What's more precious is that these kids didn't stop at 'thinking about it'. Every term, new projects will be added.",
-    cta: "Explore Our Programs →",
-    ctaLink: "/",
+    cta: "Explore Our Activities →",
+    ctaLink: "/#programs-section",
     footerText: "Boundary Unknown · Student Projects · Content compiled from student pitches",
     viewDetails: "View Details"
   },
@@ -49,25 +26,13 @@ const content = {
     heroEyebrow: "未知边界 · BOUNDARY UNKNOWN",
     heroTitle: "学员项目",
     heroEntitle: "Explore our projects",
-    heroLead: (
-      <>
-        他们不是在纸上画画写写，而是先<b>手绘草图、跑市场调研、反复打磨想法</b>，再借助 AI 把这些变成能扫码就玩、能真实运行的产品——从家庭沟通到深夜安全，从足球游戏到在线辩论。更难得的是，每个项目都想清楚了三件事：<b>我做的是什么、卖给谁、凭什么是我。</b>
-      </>
-    ),
-    stats: [
-      { n: "14", t: "个学员项目" },
-      { n: "2", t: "期创客松 · 持续更新" },
-      { n: "50+", t: "位小创造者" },
-      { n: "2–5", t: "天做出可运行原型" }
-    ],
-    totalProjects: "共 {n} 个项目",
     indexTitle: "项目速览",
     emptyMsg: "这个筛选条件下暂时没有项目。",
     closingTitle: "轮到你了",
     closingP1: "这些项目没有华丽的技术包装，却都从一个特别具体、特别真实的问题出发——可能是自己和爸妈的一次冷战，可能是一条深夜独行的视频，也可能只是「为什么好玩的游戏都不是给我们做的」。",
     closingP2: "更难得的是，这群孩子没有停在「想一想」。每一期，都还会有新的项目加进来。",
-    cta: "了解未知边界的课程 →",
-    ctaLink: "/",
+    cta: "了解我们的活动 →",
+    ctaLink: "/#programs-section",
     footerText: "未知边界 Boundary Unknown · 学员项目展 · 页面内容由学员路演资料整理",
     viewDetails: "查看详情"
   }
@@ -76,16 +41,24 @@ const content = {
 export function ProjectsPage() {
   const { language } = useLanguage();
   const t = content[language];
-  const filters = language === "zh" ? filtersZh : filtersEn;
-  // For now, use the Chinese data for both languages, as translating 14 projects is extensive.
-  // In a real scenario, we'd have a projectsEn array as well.
-  const projects = projectsData;
-
+  const projects = projectsFor(language);
+  const zh = language === "zh";
+  const incubated = (p: typeof projects[number]) => p.term === "incubator" || !!incubationUpdates[p.id];
+  const all = {v:"all",l:zh ? "全部" : "All"};
+  const filters = [
+    {label:zh ? "项目来源" : "Program", options:[all,
+      {v:"2026s1",l:zh ? "2026 夏季创客松" : "Summer 2026 Innovathon"},
+      {v:"2026w",l:zh ? "2026 冬季创客松" : "Winter 2026 Innovathon"},
+      {v:"incubator",l:zh ? "孵化实验室" : "Youth Incubator"}]},
+    {label:zh ? "类型" : "Category", options:[all,...["tool","game","biz"].map((v,i)=>({
+      v,l:(zh ? ["工具","游戏","商业"] : ["Tools","Games","Business"])[i]
+    }))]},
+  ];
   const [termFilter, setTermFilter] = useState("all");
   const [catFilter, setCatFilter] = useState("all");
 
-  const filteredProjects = projects.filter(p => 
-    (termFilter === "all" || p.term === termFilter) &&
+  const matchingTerm = projects.filter(p => termFilter === "all" || (termFilter === "incubator" ? incubated(p) : p.term === termFilter));
+  const filteredProjects = matchingTerm.filter(p =>
     (catFilter === "all" || p.cat === catFilter)
   );
 
@@ -94,8 +67,7 @@ export function ProjectsPage() {
       <Header variant="white" />
       
       {/* HERO */}
-      <header className="bg-[#0B0B0C] text-white pt-[74px] pb-[70px] relative overflow-hidden">
-        <div className="absolute -bottom-[180px] -right-[140px] w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,90,21,0.30),rgba(255,90,21,0)_68%)] pointer-events-none" />
+      <header className="bg-white text-stone-950 pt-[74px] pb-[70px] relative overflow-hidden">
         <div className="max-w-[1080px] mx-auto px-6 relative z-10">
           <div className="inline-flex items-center gap-[9px] text-[12px] font-extrabold tracking-[0.2em] text-[#FF5A15] mb-[22px] before:content-[''] before:w-[26px] before:h-[2px] before:bg-[#FF5A15]">
             {t.heroEyebrow}
@@ -106,36 +78,21 @@ export function ProjectsPage() {
           <p className="m-0 mb-[26px] text-[clamp(16px,2.2vw,22px)] font-bold tracking-[0.09em] text-[#FF5A15]">
             {t.heroEntitle}
           </p>
-          <p className="max-w-[660px] text-[17px] text-[#C4C4CB] m-0 leading-[1.75]">
-            {t.heroLead}
+          <p className="max-w-[660px] text-[17px] text-stone-700 m-0 leading-[1.75]">
+            {zh ? "从创客松的第一版原型，到孵化实验室的家庭试用和公开路演，看看孩子们怎样把一个想法交到用户手里。" : "Follow student projects from first prototypes at Innovathon to family testing and public pitches in the incubator."}
           </p>
-          <div className="flex flex-wrap gap-[44px] mt-[44px] pt-[32px] border-t border-white/15">
-            {t.stats.map((stat, i) => (
-              <div key={i}>
-                <div className="text-[34px] font-extrabold tracking-[-0.02em] leading-none">
-                  {stat.n.includes("14") || stat.n.includes("2") || stat.n.includes("50") ? (
-                    <span className="text-[#FF5A15]">{stat.n}</span>
-                  ) : (
-                    stat.n
-                  )}
-                </div>
-                <div className="text-[13px] text-[#8C8C93] mt-[8px] font-semibold tracking-[0.04em]">
-                  {stat.t}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </header>
 
       {/* FILTERS */}
-      <nav className="sticky top-[60px] md:top-[72px] z-50 bg-white/95 backdrop-blur-md border-b border-[#E7E5E1]">
+      <nav className="lg:sticky lg:top-[72px] z-30 bg-white/95 backdrop-blur-md border-b border-[#E7E5E1]">
         <div className="max-w-[1080px] mx-auto px-6 py-[14px] flex items-center gap-[10px] flex-wrap">
           <div className="flex items-center gap-[8px] flex-wrap">
             <span className="text-[11px] font-extrabold tracking-[0.16em] text-[#9A9AA1] mr-[2px]">{filters[0].label}</span>
             {filters[0].options.map(opt => (
               <button 
                 key={opt.v}
+                aria-pressed={termFilter === opt.v}
                 onClick={() => setTermFilter(opt.v)}
                 className={`border border-[#E7E5E1] text-[13.5px] font-bold px-[15px] py-[7px] rounded-full cursor-pointer transition-colors whitespace-nowrap ${termFilter === opt.v ? 'bg-[#0B0B0C] border-[#0B0B0C] text-white' : 'bg-white text-[#3A3A3F] hover:border-[#BFBDB8]'}`}
               >
@@ -149,6 +106,7 @@ export function ProjectsPage() {
             {filters[1].options.map(opt => (
               <button 
                 key={opt.v}
+                aria-pressed={catFilter === opt.v}
                 onClick={() => setCatFilter(opt.v)}
                 className={`border border-[#E7E5E1] text-[13.5px] font-bold px-[15px] py-[7px] rounded-full cursor-pointer transition-colors whitespace-nowrap ${catFilter === opt.v ? 'bg-[#FF5A15] border-[#FF5A15] text-white' : 'bg-white text-[#3A3A3F] hover:border-[#BFBDB8]'}`}
               >
@@ -156,9 +114,7 @@ export function ProjectsPage() {
               </button>
             ))}
           </div>
-          <div className="w-full md:w-auto md:ml-auto text-[13px] text-[#6E6E73] font-semibold order-last md:order-none mt-2 md:mt-0">
-            {t.totalProjects.replace('{n}', filteredProjects.length.toString())}
-          </div>
+
         </div>
       </nav>
 
@@ -170,7 +126,7 @@ export function ProjectsPage() {
             {filteredProjects.map(p => (
               <a 
                 key={p.id} 
-                href={`#${p.id}`}
+                href={`/projects/${p.id}`}
                 className="flex items-center gap-[11px] no-underline border border-[#E7E5E1] rounded-[12px] p-[11px_13px] bg-white transition-all hover:border-[#FF5A15] hover:bg-[#FFF1EA] hover:-translate-y-[1px]"
               >
                 <span className="text-[10px] font-extrabold text-[#FF5A15] tracking-[0.06em] whitespace-nowrap">{p.no.t} {p.no.d}</span>
@@ -196,6 +152,7 @@ export function ProjectsPage() {
                 <h3 className="text-[20px] font-extrabold tracking-[-0.01em] mb-[6px] group-hover:text-[#FF5A15] transition-colors line-clamp-1">{p.title}</h3>
                 <p className="text-[13px] text-[#6E6E73] font-semibold mb-[12px] line-clamp-1">{p.subtitle}</p>
                 <p className="text-[14px] text-[#3A3A3F] font-medium leading-[1.6] line-clamp-2 mb-[20px]">{p.tagline}</p>
+                {incubationUpdates[p.id] && <p className="text-orange-700 mb-4 text-sm">{zh ? "孵化进展" : "Incubation"} · {incubationUpdates[p.id][language]}</p>}
                 
                 <div className="mt-auto pt-[16px] border-t border-[#E7E5E1] flex justify-between items-center">
                   <span className="text-[11px] text-[#9A9AA1] font-extrabold tracking-wider">{p.termLabel}</span>
@@ -215,12 +172,11 @@ export function ProjectsPage() {
         )}
 
         {/* CLOSING */}
-        <section className="bg-[#0B0B0C] text-white rounded-[18px] sm:rounded-[24px] p-[40px_24px] sm:p-[52px_40px] my-[44px] mb-[60px] text-center relative overflow-hidden">
-          <div className="absolute -top-[120px] -right-[120px] w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,90,21,0.26),rgba(255,90,21,0)_68%)] pointer-events-none" />
+        <section className="bg-white border border-stone-200 text-stone-950 rounded-[18px] sm:rounded-[24px] p-[40px_24px] sm:p-[52px_40px] my-[44px] mb-[60px] text-center relative overflow-hidden">
           <div className="relative z-10">
             <h3 className="m-0 mb-[16px] text-[27px] font-extrabold tracking-[-0.015em]">{t.closingTitle}</h3>
-            <p className="max-w-[640px] mx-auto mb-[12px] text-[#B8B8C0] text-[15.5px]">{t.closingP1}</p>
-            <p className="max-w-[640px] mx-auto mb-[12px] text-[#B8B8C0] text-[15.5px]">{t.closingP2}</p>
+            <p className="max-w-[640px] mx-auto mb-[12px] text-stone-700 text-[15.5px]">{t.closingP1}</p>
+            <p className="max-w-[640px] mx-auto mb-[12px] text-stone-700 text-[15.5px]">{t.closingP2}</p>
             <a href={t.ctaLink} className="inline-block mt-[24px] bg-[#FF5A15] text-white no-underline font-extrabold text-[15px] px-[28px] py-[13px] rounded-full transition-colors hover:bg-white hover:text-[#0B0B0C]">
               {t.cta}
             </a>

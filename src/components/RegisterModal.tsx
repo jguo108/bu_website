@@ -1,75 +1,64 @@
 "use client";
 
+import { mentorCTA } from "@/lib/activities";
+import { useEffect, useRef } from "react";
+import { ContactCodes } from "./ContactCodes";
 import { MaterialIcon } from "./MaterialIcon";
 import { useLanguage } from "@/lib/LanguageContext";
 
 export function RegisterModal({
   open,
+  assistantOnly = false,
   onClose,
 }: {
   open: boolean;
+  assistantOnly?: boolean;
   onClose: () => void;
 }) {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const node = dialog.current;
+    if (open) node?.showModal();
+    return () => node?.close();
+  }, [open]);
 
   if (!open) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+    <dialog
+      ref={dialog}
+      onCancel={onClose}
+      className="fixed m-auto w-full max-w-2xl overflow-visible bg-transparent backdrop:bg-black/60"
       role="dialog"
       aria-modal="true"
       aria-labelledby="register-title"
     >
       <button
         type="button"
-        className="absolute inset-0 bg-inverse-surface/60"
+        tabIndex={-1}
+        className="fixed inset-0"
         onClick={onClose}
-        aria-label="Close"
+        aria-label={language === "zh" ? "关闭" : "Close"}
       />
-      <div className="relative w-full max-w-lg bg-card border border-border p-xl md:p-8">
+      <div className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-card border border-border p-5 md:p-8">
         <button
           type="button"
           onClick={onClose}
           className="absolute top-4 right-4 text-secondary hover:text-on-surface"
-          aria-label="Close"
+          aria-label={language === "zh" ? "关闭" : "Close"}
         >
           <MaterialIcon name="close" />
         </button>
-        <h2 id="register-title" className="text-display-md text-on-surface mb-md">
-          {t("register.title")}
+        <h2 id="register-title" className="text-2xl font-bold pr-8 text-on-surface mb-md">
+          {assistantOnly ? mentorCTA[language] : t("register.title")}
         </h2>
         <p className="text-body-md text-secondary mb-lg">
-          {t("register.desc")}
+          {assistantOnly ? (language === "zh" ? "扫码添加微信小助手，预约导师交流。" : "Scan to book your conversation on WeChat.") : t("register.desc")}
         </p>
-        <div className="grid grid-cols-2 gap-md mt-lg">
-          <div className="flex flex-col items-center p-md bg-background border border-border text-center">
-            <div className="w-full aspect-square max-w-[160px] bg-white p-sm border border-border-muted mb-sm flex items-center justify-center">
-              <img
-                src="/images/wechat_service.png"
-                alt="WeChat Customer Service"
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <span className="text-label-md text-on-surface uppercase tracking-wider font-semibold">
-              {t("register.assistant")}
-            </span>
-          </div>
-          <div className="flex flex-col items-center p-md bg-background border border-border text-center">
-            <div className="w-full aspect-square max-w-[160px] bg-white p-sm border border-border-muted mb-sm flex items-center justify-center">
-              <img
-                src="/images/wechat_boundary.png"
-                alt="WeChat Official Account"
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <span className="text-label-md text-on-surface uppercase tracking-wider font-semibold">
-              {t("register.official")}
-            </span>
-          </div>
-        </div>
+        <ContactCodes assistantOnly={assistantOnly} />
       </div>
-    </div>
+    </dialog>
   );
 }
-

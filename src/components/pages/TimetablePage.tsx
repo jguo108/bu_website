@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Contact } from "../Programs";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -398,8 +399,8 @@ const DETAILS_EN: Record<string, Detail> = {
 
 const content = {
   zh: {
-    kicker: "BoundaryUnknown · Summer Maker-thon 2026",
-    title: "未知边界 · 2026 暑期创客松 ",
+    kicker: "Boundary Unknown · Summer Innovathon 2026",
+    title: "未知边界 · 往期样例 · 2026 暑期创客松 ",
     titleHighlight: "课程表",
     subtitle: "6 天，从一个想法到一件能上台路演的真实作品。青色=AI 课，橙色=创业思维 / 商业课；点击任意板块查看课程内容与目标。",
     clickHint: "点击板块查看 <b>课程详情</b> →",
@@ -465,8 +466,8 @@ const content = {
     recess: "休息 · Recess"
   },
   en: {
-    kicker: "BoundaryUnknown · Summer Maker-thon 2026",
-    title: "BoundaryUnknown · 2026 Summer Maker-thon ",
+    kicker: "Boundary Unknown · Summer Innovathon 2026",
+    title: "Boundary Unknown · Past schedule · 2026 Summer Innovathon ",
     titleHighlight: "Timetable",
     subtitle: "6 days, from an idea to a real project pitch on stage. Cyan = AI class, Orange = Entrepreneurship / Business class; click any block to view course details.",
     clickHint: "Click a block to view <b>details</b> →",
@@ -559,7 +560,7 @@ export function TimetablePage() {
   }, [selectedKey]);
 
   return (
-    <div className="timetable-container min-h-screen bg-[#0E0E0C] text-[#EDE7D7] antialiased">
+    <div className="timetable-container min-h-screen bg-[#FFFFFF] text-[#171717] antialiased">
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap"
@@ -568,27 +569,27 @@ export function TimetablePage() {
 
       <style>{`
         .timetable-container {
-          --hermes: #F5740A;
+          --hermes: #B34A00;
           --hermes-soft: rgba(245, 116, 10, 0.16);
           --hermes-line: rgba(245, 116, 10, 0.55);
-          --bg: #0E0E0C;
-          --panel: #17160F;
-          --panel2: #1E1D15;
-          --ink: #EDE7D7;
-          --muted: #8C887A;
-          --line: #33312A;
-          --tech: #54C7A6;
+          --bg: #FFFFFF;
+          --panel: #FFFFFF;
+          --panel2: #FFFFFF;
+          --ink: #171717;
+          --muted: #525252;
+          --line: #dddddd;
+          --tech: #087966;
           --tech-bg: rgba(84, 199, 166, 0.12);
-          --team: #E8C24A;
+          --team: #866509;
           --team-bg: rgba(232, 194, 74, 0.12);
-          --share: #6FA8DC;
+          --share: #155B9A;
           --share-bg: rgba(111, 168, 220, 0.12);
-          --present: #C49BE6;
+          --present: #8142A1;
           --present-bg: rgba(196, 155, 230, 0.12);
-          --cream: #D9CBA8;
+          --cream: #754D2C;
           --cream-bg: rgba(217, 203, 168, 0.10);
-          --lo: #7FB2E0;
-          --hi: #E0B84A;
+          --lo: #285780;
+          --hi: #854310;
         }
 
         .wrap {
@@ -689,7 +690,7 @@ export function TimetablePage() {
           overflow-x: auto;
           padding-bottom: 8px;
         }
-        .grid {
+        .schedule-grid {
           display: grid;
           grid-template-columns: 54px repeat(6, minmax(238px, 1fr));
           column-gap: 8px;
@@ -1015,12 +1016,12 @@ export function TimetablePage() {
           color: var(--cream);
         }
         .c-show {
-          background: var(--hermes);
+          background: #ff9f53;
           border-color: var(--hermes);
-          border-left-color: #fff;
+          border-left-color: var(--ink);
         }
         .c-show .tag {
-          color: rgba(255,255,255,.85);
+          color: #351800;
         }
         .c-show .ttl {
           color: #1a1208;
@@ -1082,7 +1083,7 @@ export function TimetablePage() {
           font-size: 14px;
           line-height: 1.8;
           margin: 14px 0;
-          color: #F0E6D2;
+          color: #292929;
         }
         .cards {
           display: grid;
@@ -1094,7 +1095,7 @@ export function TimetablePage() {
           border: 1px solid var(--line);
           border-radius: 8px;
           padding: 14px 16px;
-          background: #1B1A12;
+          background: #fff;
         }
         .card .h {
           font-family: "JetBrains Mono", monospace;
@@ -1107,7 +1108,7 @@ export function TimetablePage() {
         .card p, .card li {
           font-size: 13px;
           line-height: 1.7;
-          color: #D8D2C2;
+          color: #363636;
         }
         .tools {
           font-family: "JetBrains Mono", monospace;
@@ -1135,7 +1136,7 @@ export function TimetablePage() {
           overflow-y: auto;
         }
         .modal {
-          background: #15140E;
+          background: #fff;
           border: 1px solid var(--line);
           border-top: 3px solid var(--hermes);
           border-radius: 10px;
@@ -1166,7 +1167,7 @@ export function TimetablePage() {
         .m-bar {
           width: 46px;
           height: 3px;
-          background: var(--hermes);
+          background: #ff9f53;
           border-radius: 2px;
           margin: 12px 0 14px;
         }
@@ -1204,10 +1205,10 @@ export function TimetablePage() {
           font-size: 14px;
           line-height: 1.85;
           margin: 5px 0;
-          color: #D8D2C2;
+          color: #363636;
         }
         .modal b {
-          color: #fff;
+          color: var(--ink);
         }
         .close {
           position: sticky;
@@ -1235,7 +1236,7 @@ export function TimetablePage() {
         }
       `}</style>
 
-      <Header variant="dark" />
+      <Header variant="white" />
       <main className="wrap">
         <div className="top">
           <div className="kicker">{t.kicker}</div>
@@ -1303,7 +1304,7 @@ export function TimetablePage() {
         </div>
 
         <div className="scroll">
-          <div className="grid">
+          <div className="schedule-grid">
             {/* header row */}
             <div className="corner"></div>
             <div className="dhead"><div className="dn">{t.colDay1}</div><div className="dt">{t.subDay1}</div></div>
@@ -1452,7 +1453,8 @@ export function TimetablePage() {
         </div>
       )}
 
-      <Footer variant="dark" />
+      <Contact />
+      <Footer />
     </div>
   );
 }

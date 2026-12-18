@@ -1,13 +1,13 @@
 import { ProjectDetailPage } from "@/components/pages/ProjectDetailPage";
-import projectsData from "../../../../projects_data.json";
+import { projectsFor } from "@/lib/projects";
 
 export function generateStaticParams() {
-  return projectsData.map((p) => ({
+  return projectsFor("zh").map((p) => ({
     id: p.id,
   }));
 }
 
-export default async function Page({ params }: { params: { id: string } }) {
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   return <ProjectDetailPage id={id} />;
 }
