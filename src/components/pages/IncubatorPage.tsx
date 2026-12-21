@@ -25,13 +25,13 @@ export function IncubatorPage() {
     },
     {
       title:"竞赛链接", time:"初赛 2 小时，入围后集训 8 小时",
-      audience:"已有创业项目，想通过 YMEC 检验商业方案、提升英文路演和现场答辩能力的团队。",
+      audience:"已有创业项目，想通过 MEC/YMEC 检验商业方案、提升英文路演和现场答辩能力的团队。",
       work:[
         ["初赛辅导","对照评审标准检查创新点、市场依据、商业模式与财务逻辑，完善并提交计划书。"],
         ["复赛集训","打磨英文路演材料，安排团队分工，反复演练，并通过模拟评审练习现场问答。"],
         ["全程支持","从报名到比赛结束，导师协助跟进关键日期、审核材料、协调团队并持续答疑。"],
       ],
-      results:["完整的 YMEC 参赛作品与竞赛经验","入围后完成英文路演材料与专项答辩训练"],
+      results:["完整的 MEC/YMEC 参赛作品与竞赛经验","入围后完成英文路演材料与专项答辩训练"],
     },
     {
       title:"深度孵化", time:"3 个月，12 次项目共创与复盘",
@@ -55,14 +55,14 @@ export function IncubatorPage() {
       results:["Interactive prototype","Competition-ready business plan"],
     },
     {
-      title:"YMEC Competition Mentorship", time:"2 hours + 8 hours if shortlisted",
+      title:"MEC/YMEC Competition Mentorship", time:"2 hours + 8 hours if shortlisted",
       audience:"Teams with a venture who want to test their plan and practice pitching and answering questions in English.",
       work:[
         ["Entry review","Check innovation, market evidence, business model and finances against judging criteria before submission."],
         ["If shortlisted","Refine the English deck, assign speaking roles, rehearse and take questions from mock judges."],
         ["Ongoing support","Mentors track deadlines, review materials and help the team coordinate throughout the event."],
       ],
-      results:["YMEC submission and competition experience","English deck and Q&A training for qualifiers"],
+      results:["MEC/YMEC submission and competition experience","English deck and Q&A training for qualifiers"],
     },
     {
       title:"Incubation", time:"3 months · 12 working sessions and reviews",
@@ -85,16 +85,16 @@ export function IncubatorPage() {
           <p className="text-xl leading-9">{activities.incubator[language].definition}</p>
           <a className="inline-block mt-8 border-b border-orange-500 pb-1" href="#paths">{zh ? "了解三种参与方式" : "Explore the options"} ↓</a>
         </div>
-        <Image src="/images/manual/2-2.jpg" width={720} height={480} alt="Nova Plane · YMEC" className="rounded-3xl aspect-[3/2] w-full object-cover"/>
+        <Image src="/images/manual/2-2.jpg" width={720} height={480} alt="Nova Plane · MEC/YMEC" className="rounded-3xl aspect-[3/2] w-full object-cover"/>
       </section>
       <section id="paths" className={wrap + " scroll-mt-14"}>
         <h2 className={heading}>{zh ? "从项目现在的进度出发" : "Start at your current stage"}</h2>
-        <p className="leading-8 max-w-3xl mb-10">{zh ? "可以只完成产品基石。有了原型和商业计划书后，团队可以选择参加 YMEC、继续深度孵化，或同时推进。" : "You can finish with Venture Foundation. With a prototype and plan, choose YMEC, incubation or both."}</p>
+        <p className="leading-8 max-w-3xl mb-10">{zh ? "可以只完成产品基石。有了原型和商业计划书后，团队可以选择参加 MEC/YMEC、继续深度孵化，或同时推进。" : "You can finish with Venture Foundation. With a prototype and plan, choose MEC/YMEC, incubation or both."}</p>
         <div className="grid lg:grid-cols-3 gap-x-5 gap-y-6 lg:gap-y-0 mb-10">
           {paths.map(({title,time,audience,work,results},i) =>
             <article key={title} className="lg:grid lg:row-span-6 lg:grid-rows-subgrid rounded-2xl border border-stone-200 bg-white overflow-hidden">
               <header className="bg-white text-stone-950 border-t-4 border-orange-500 px-6 py-7 flex flex-col">
-                <p className="text-orange-700 text-sm font-semibold mb-5">0{i+1} / {zh ? ["Venture Foundation","YMEC Competition Mentorship","Incubation"][i] : ["BUILD","PITCH","LAUNCH"][i]}</p>
+                <p className="text-orange-700 text-sm font-semibold mb-5">0{i+1} / {zh ? ["Venture Foundation","MEC/YMEC Competition Mentorship","Incubation"][i] : ["BUILD","PITCH","LAUNCH"][i]}</p>
                 <h3 className="text-2xl font-bold mb-6">{title}</h3>
                 <p className="text-sm mt-auto">{time}</p>
               </header>
@@ -112,17 +112,17 @@ export function IncubatorPage() {
             </article>)}
         </div>
         <details className="border-y border-black/20 py-5 mb-7">
-          <summary className="cursor-pointer font-semibold">{zh ? "YMEC 是什么？" : "What is YMEC?"}</summary>
-          <p className="mt-3 leading-7">{zh ? "YMEC 是哥伦比亚大学商学院 Venture For All® 与 IEG 共同创立的 MEC 创业竞赛体系中的青少年赛事。团队从一个产品或服务的创意出发，研究用户与市场，完成商业计划并进行路演。" : "YMEC is the youth competition in the MEC entrepreneurship series founded by Columbia Business School’s Venture For All® and IEG. Teams research a market, write a business plan and pitch their idea."}</p>
+          <summary className="cursor-pointer font-semibold">{zh ? "MEC/YMEC 是什么？" : "What is MEC/YMEC?"}</summary>
+          <p className="mt-3 leading-7">{zh ? "MEC/YMEC 指 MEC 创业竞赛体系及其青少年赛事。该体系由哥伦比亚大学商学院 Venture For All® 与 IEG 共同创立。团队从一个产品或服务的创意出发，研究用户与市场，完成商业计划并进行路演。" : "MEC/YMEC refers to the MEC entrepreneurship series and its youth competition. Columbia Business School’s Venture For All® and IEG founded the series. Teams research a market, write a business plan and pitch their idea."}</p>
         </details>
         <p className="leading-7 text-secondary">{zh ? "未知边界连接创业者、技术专家、供应商与商业伙伴，为团队提供开发、打样、小批量生产和公开路演支持。" : "Our founders, engineers, suppliers and business partners support development, sampling, small production runs and public pitches."}</p>
       </section>
       <div className="bg-white text-stone-950">
         <section className={wrap + " grid md:grid-cols-2 gap-10 items-center"}>
-          <Image width={700} height={500} src="/images/manual/6-4.jpg" alt="Nova Plane · YMEC" className="w-full h-auto rounded-2xl"/>
+          <Image width={700} height={500} src="/images/manual/6-4.jpg" alt="Nova Plane · MEC/YMEC" className="w-full h-auto rounded-2xl"/>
           <div>
-            <p className={eyebrow}>NOVA GRIN / YMEC</p>
-            <h2 className={heading}>{zh ? "从饭后忘戴牙套，到 YMEC 中国区冠军" : "A retainer case wins first place at YMEC China"}</h2>
+            <p className={eyebrow}>NOVA GRIN / MEC/YMEC</p>
+            <h2 className={heading}>{zh ? "从饭后忘戴牙套，到 MEC/YMEC 中国区冠军" : "A retainer case wins first place at MEC/YMEC China"}</h2>
             <p className="leading-8">{zh ? "141 份问卷里，89% 的受访学生在校不能自由使用手机。四位女孩因此决定把提醒功能放进牙套盒里。" : "Across 141 survey responses, 89% of student respondents faced phone restrictions at school. Four girls decided to put the reminder inside the case."}</p>
             <Link href="/projects/nova-grin" className="inline-block mt-8 text-orange-700">{zh ? "读完她们的 12 周项目故事" : "Read their 12-week story"} ↗</Link>
           </div>

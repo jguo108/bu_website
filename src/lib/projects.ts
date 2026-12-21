@@ -9,22 +9,22 @@ function nova(zh: boolean): Project {
     ["第 3–5 周","团队分析竞品，收到学生问卷 104 份、家长问卷 37 份。80% 的学生选择午饭后最容易忘戴，89% 在校不能自由使用手机。她们决定让提醒脱离手机运行。"],
     ["第 6–9 周","团队做出可运行的网页 App，设计红外感应、计时、振动提醒和蓝牙同步流程。感应准确度、提醒可靠性和自动同步仍待实测。"],
     ["第 10–12 周","从主控、电池和外壳的报价算起，对照家长能接受的价格估算利润与首批销量，把调研、演示和销售渠道写进商业计划书。"],
-    ["YMEC","初赛辅导 2 小时，晋级后集训 8 小时。四位成员向评委解释为什么需要硬件、谁愿意付费，以及哪些功能仍需验证。"],
+    ["MEC/YMEC","初赛辅导 2 小时，晋级后集训 8 小时。四位成员向评委解释为什么需要硬件、谁愿意付费，以及哪些功能仍需验证。"],
   ] : [
     ["Weeks 1–2","Four girls compared the frequency and impact of everyday frustrations. They chose a familiar one, forgetting to put retainers back in after meals."],
     ["Weeks 3–5","104 students and 37 parents responded. 80% of students picked lunchtime as the easiest time to forget. With 89% facing school phone restrictions, reminders needed to work without a phone."],
     ["Weeks 6–9","They built a working web app and designed an infrared sensor, timer, vibration alert and Bluetooth workflow. Sensor accuracy, reminder reliability and automatic syncing still need testing."],
     ["Weeks 10–12","They compared component quotes with what parents would pay, estimated margins and initial sales, and wrote a business plan covering research, demos and distribution."],
-    ["YMEC","Two hours of coaching and eight more after qualifying helped the team explain the hardware, likely buyers and remaining tests."],
+    ["MEC/YMEC","Two hours of coaching and eight more after qualifying helped the team explain the hardware, likely buyers and remaining tests."],
   ];
   return {
     id:"nova-grin", title:"Nova Grin", team:"Nova Plane", term:"incubator", cat:"tool",
-    img:"/images/manual/6-4.jpg", no:{t:"YMEC",d:"01"},
+    img:"/images/manual/6-4.jpg", no:{t:"MEC/YMEC",d:"01"},
     termLabel:zh ? "孵化实验室" : "Youth Incubator", chip:zh ? "中国区冠军" : "China winner",
     subtitle:zh ? "智能牙套盒与佩戴记录 App" : "Smart retainer case and tracking app",
     tagline:zh ? "怎样让在校不能用手机的同学，也能按时戴回牙套？" : "How can students remember their retainers without using phones at school?",
     lede:zh ? "从 141 份问卷到一只会提醒的牙套盒，看看 Nova Plane 的 12 周。" : "Inside Nova Plane’s 12 weeks of research, design and business planning.",
-    rows:stages.map(([k,v],i)=>({k,v,hi:i===4})), slogan:zh ? "Nova Plane · YMEC 中国区冠军" : "Nova Plane · First place at YMEC China",
+    rows:stages.map(([k,v],i)=>({k,v,hi:i===4})), slogan:zh ? "Nova Plane · MEC/YMEC 中国区冠军" : "Nova Plane · First place at MEC/YMEC China",
   };
 }
 

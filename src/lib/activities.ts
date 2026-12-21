@@ -19,13 +19,13 @@ export const activities = {
     zh: {
       name: "孵化实验室",
       goal: "我想让别人用上自己的产品。",
-      definition: "围绕一个问题深入研究。孩子可以和导师一起选题，也可以带着作品加入。从市场调研到原型测试，再根据项目进度选择参加 YMEC、深度孵化或同时推进。",
+      definition: "围绕一个问题深入研究。孩子可以和导师一起选题，也可以带着作品加入。从市场调研到原型测试，再根据项目进度选择参加 MEC/YMEC、深度孵化或同时推进。",
       outcome: "产品基石阶段完成可交互的原型与商业计划书。后续可按需准备参赛材料或完成市场验证。",
     },
     en: {
       name: "Youth Incubator",
       goal: "I want people to use my product.",
-      definition: "Study one problem in depth. Choose a topic with a mentor or bring an existing project. Research the market, test a prototype and decide whether to pursue YMEC, incubation or both.",
+      definition: "Study one problem in depth. Choose a topic with a mentor or bring an existing project. Research the market, test a prototype and decide whether to pursue MEC/YMEC, incubation or both.",
       outcome: "An interactive prototype and business plan from Venture Foundation, with optional competition materials or market validation.",
     },
   },

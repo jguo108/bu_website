@@ -25,7 +25,7 @@ export function Contact({ codes = true }: { codes?: boolean }) {
 }
 
 const stories = [
-  ["nova-grin","Nova Grin","Nova Grin","6-4","从饭后忘戴牙套到 YMEC 中国区冠军","A missed reminder became a winning pitch at YMEC China."],
+  ["nova-grin","Nova Grin","Nova Grin","6-4","从饭后忘戴牙套到 MEC/YMEC 中国区冠军","A missed reminder became a winning pitch at MEC/YMEC China."],
   ["p6","FitKids","FitKids","4-2","从运动记录到家庭试用，下一步是规划配套手环。","Families try a fitness app as the team plans a wristband."],
   ["w4","Debate Masters","Debate Masters","4-10","五位学员开发 AI 英语辩论平台，招募内测用户。","Five students recruit testers for their AI debate platform."],
   ["p8","PUDMO","PUDMO","4-0","在跑酷游戏里认识濒危动物。","Meet endangered species through a parkour game."],
@@ -95,7 +95,7 @@ export function Families() {
     ["没有点子或队友怎么办？","创客松现场组队选题。孵化实验室也可以和导师一起从兴趣和生活中的困扰开始。"],
     ["怎么知道作品是孩子自己做的？","请孩子演示一个功能，说说为什么这样设计、AI 帮了哪一步、自己改过什么。还可以一起看试用记录和不同版本。"],
     ["孩子慢热，能参与团队项目吗？","可以。从记录访谈、画草图或测试开始，先向组员讲清自己的部分，再一起准备路演。"],
-    ["参加孵化一定要比赛吗？","可以只完成产品基石。YMEC 辅导和深度孵化可单选，也可以同时推进。"],
+    ["参加孵化一定要比赛吗？","可以只完成产品基石。MEC/YMEC 辅导和深度孵化可单选，也可以同时推进。"],
     ["结束后还能继续做吗？","可以根据进度申请深度孵化，继续测试、筛选供应商、规划生产或上架，寻找路演和销售机会。"],
   ] : [
     ["What grade can join?","We generally recommend grades 4–5 and up. We also consider independent communication, computer skills and available time."],
@@ -104,7 +104,7 @@ export function Families() {
     ["What if I have no idea or team?","Form a team and pick a topic at Innovathon, or explore everyday problems with an incubator mentor."],
     ["How can I tell what my child built?","Ask for a demo. Which decisions did they make? Where did AI help? Compare test notes and earlier versions."],
     ["Can a quieter child participate?","Start by taking interview notes, sketching or testing. Explain your part to the group before pitching together."],
-    ["Is competition required?","No. Finish Venture Foundation on its own, or choose YMEC coaching, incubation or both."],
+    ["Is competition required?","No. Finish Venture Foundation on its own, or choose MEC/YMEC coaching, incubation or both."],
     ["Can we keep working afterwards?","Apply for incubation to test with users, compare suppliers, plan production or launch, and explore pitching and sales opportunities."],
   ];
   return <>
